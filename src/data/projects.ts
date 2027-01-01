@@ -1,47 +1,39 @@
-import { IProjectItem, ProjectType, RepoType } from "@/types";
+import type { IProjectItem } from "@/types";
 
 const projects: IProjectItem[] = [
   {
     id: "kubernetes-orchestration",
-    title: "Cost-Efficient Kubernetes Orchestration",
+    title: "Cost-efficient Kubernetes orchestration",
+    kind: "Course project",
+    repo: "public",
+    year: "2025",
+    note: "GCP",
     description:
-      "Engineered a custom Kubernetes scheduler and autoscaler (HTAS) on GKE, optimizing container placement across heterogeneous VMs for 10+ services and batch workloads, achieving 28% cost savings.",
-    icon: "/images/kubernetes-project.png",
-    repoType: RepoType.Public,
-    projectType: ProjectType.TeamProject,
-    githubUrl: "https://github.com/Shivanshu-Verma/VCC_Course_Project",
-    tags: ["Kubernetes", "GCP", "Python", "Autoscaling", "Cloud Optimization"],
+      "A Kubernetes scheduler and autoscaler for GKE, implementing a published ACM paper, that bin-packs mixed workloads onto heterogeneous VMs.",
     summary:
-      "Developed a cost-optimized Kubernetes orchestration system featuring a hybrid task autoscaler and custom scheduling algorithms for heterogeneous cluster environments on Google Cloud.",
-    duration: "Jan 2025 – Apr 2025",
-    location: "IIT Jodhpur, India",
-    roles: ["Cloud Architect", "Systems Engineer"],
-    responsibilities: [
-      "Built a custom Kubernetes scheduler and autoscaler (HTAS) leveraging CRDs and event-driven scaling for GKE clusters",
-      "Designed the Resource Profiler for dynamic workload characterization and Task Packer using BFD/TBFD bin-packing algorithms",
-      "Benchmarked performance through synthetic and real workloads, tuning placement heuristics for compute heterogeneity",
-    ],
-    highlights: [
-      "Achieved 28% cost reduction and 35% higher utilization compared to default GKE scheduler",
-      "Implemented fault-tolerant scheduling logic resilient to preemptible VM churn",
-      "Enabled per-pod telemetry collection with Prometheus for real-time scaling insight",
-    ],
+      "A Kubernetes scheduler and hybrid task autoscaler (HTAS) for GKE, implementing a published ACM paper, that bin-packs 10+ services and batch jobs onto heterogeneous VMs.",
+    duration: "Jan — Apr 2025",
+    location: "IIT Jodhpur",
+    roles: ["Systems engineer", "Task Packer and autoscaler design lead"],
+    tags: ["Kubernetes", "GCP", "Python"],
+    lead: {
+      value: "↓28%",
+      label: "compute cost vs the default GKE scheduler",
+    },
     metrics: [
       {
-        label: "Cost reduction",
-        value: "↓ 28%",
-        description:
-          "Measured through comparative GCP billing analysis across identical workloads",
+        value: "↓28%",
+        label: "Compute cost",
+        description: "Comparative GCP billing across identical workloads",
       },
       {
-        label: "Utilization gain",
         value: "+35%",
-        description:
-          "Average CPU/memory efficiency improvement on test cluster",
+        label: "Utilisation",
+        description: "Average CPU and memory efficiency on the test cluster",
       },
       {
-        label: "Services orchestrated",
         value: "10+",
+        label: "Services orchestrated",
         description: "Microservices and batch workloads balanced across nodes",
       },
     ],
@@ -52,171 +44,52 @@ const projects: IProjectItem[] = [
         type: "github",
       },
       {
-        title: "Implemented Research Paper",
+        title: "Research paper implemented",
         url: "https://dl.acm.org/doi/abs/10.1145/3378447",
-        type: "live",
+        type: "paper",
       },
     ],
     context:
-      "High GKE costs from inefficient default scheduling motivated the need for custom orchestration tuned for mixed workloads and preemptible resources.",
+      "High GKE costs from inefficient default scheduling created the need for custom orchestration tuned for mixed workloads on heterogeneous VMs.",
     approach:
-      "Devised a modular Kubernetes extension with CRDs and autoscaling logic driven by real-time resource profiling, integrating seamlessly with GCP’s managed cluster APIs.",
+      "A modular Kubernetes extension built on CRDs, with autoscaling driven by real-time resource profiling and integrated with GCP's managed cluster APIs.",
     impact:
-      "Delivered a cost-conscious orchestration platform demonstrating tangible infrastructure savings and improved utilization, informing future IITJ cloud infrastructure research.",
-  },
-  {
-    id: "prometeo",
-    title: "Prometeo | IITJ TechFest Website",
-    description:
-      "Optimized 3D models, improving performance and reducing loading time. Reduced server load with caching. Integrated payment processing system (Razorpay). Enhanced security with SSL and CSRF protection.",
-    icon: "/images/prometeo.jpg",
-    repoType: RepoType.Public,
-    projectType: ProjectType.TeamProject,
-    githubUrl: "https://github.com/Shivanshu-Verma/server-prometeo-25",
-    url: "https://prometeo.in/",
-    tags: ["Three.js", "Django", "Docker", "Redis", "AWS"],
-    summary:
-      "Led the relaunch of Prometeo, IIT Jodhpur's annual tech fest portal, creating an immersive 3D landing experience that remained performant for 25k+ visitors during ticketing peaks.",
-    duration: "Oct 2024 – Dec 2024",
-    location: "IIT Jodhpur, India",
-    roles: ["Full-stack Developer", "DevOps"],
+      "28% lower compute cost and 35% higher utilisation than the default scheduler, validated by stress tests and GCP billing.",
     responsibilities: [
-      "Refined Three.js scene composition and glTF optimisations to balance aesthetics with sub-2s LCP across broadband networks",
-      "Built stateless Django API layer with Redis caching and auto-scaling Docker deployment on AWS Fargate",
-      "Integrated Razorpay checkout flow with webhook validation, CSRF safeguards, and encrypted audit logs",
+      "Implemented a published ACM paper as a Kubernetes scheduler and autoscaler on GKE, built on CRDs.",
+      "Designed a Resource Profiler that characterises workloads, and a Task Packer that places them with BFD/TBFD bin-packing.",
+      "Led the Task Packer and autoscaler design in a team of 3, and benchmarked placement on synthetic and real workloads.",
     ],
     highlights: [
-      "Cut hero scene payload by 38% via mesh decimation, texture compression, and route-level code splitting",
-      "Designed automated CloudFront cache invalidation ensuring fresh content within 60 seconds of CMS publish",
-      "Implemented real-time ticket inventory dashboard for core organizing team",
+      "28% lower cost and 35% higher utilisation than the default GKE scheduler.",
     ],
-    metrics: [
-      {
-        label: "Page load",
-        value: "↓ 42%",
-        description:
-          "LCP dropped from 3.8s to 2.2s after asset optimisation pipeline",
-      },
-      {
-        label: "Traffic",
-        value: "25k+",
-        description: "Unique visitors served over the three-day launch window",
-      },
-      {
-        label: "Support",
-        value: "0 incidents",
-        description:
-          "No downtime or payment failures recorded during registrations",
-      },
-    ],
-    links: [
-      {
-        title: "Live site",
-        url: "https://prometeo.in/",
-        type: "live",
-      },
-      {
-        title: "Server repository",
-        url: "https://github.com/Shivanshu-Verma/server-prometeo-25",
-        type: "github",
-      },
-    ],
-    context:
-      "The organising team needed a visually striking web presence that could withstand sudden ticket sale surges without compromising security or UX.",
-    approach:
-      "Modernised the 3D experience with progressive loading, served content through a hardened Django API, and containerised the stack with CI-driven deployments.",
-    impact:
-      "Delivered a resilient launch with stellar Core Web Vitals, higher conversion on passes, and positive feedback from attendees and sponsors.",
-  },
-  {
-    id: "iitj-voting-app",
-    title: "IITJ Voting Electron App",
-    description:
-      "Voting Portal to conduct Institute student representative elections for IITJ Community.",
-    icon: "/images/voting.png",
-    repoType: RepoType.Private,
-    projectType: ProjectType.TeamProject,
-    githubUrl: "https://github.com/Shivanshu-Verma/IITJ-Voting",
-    // url: "",
-    tags: ["React", "Django", "PostgreSQL", "Encryption", "Biometrics"],
-    summary:
-      "Delivered a kiosk-ready desktop voting application with encrypted ballot storage, biometric verification, and admin dashboards for the IITJ election committee.",
-    duration: "Aug 2023 – Oct 2023",
-    location: "IIT Jodhpur, India",
-    roles: ["Full-stack Engineer", "Security Lead"],
-    responsibilities: [
-      "Crafted cross-platform Electron shell with offline-first caching to support remote polling booths",
-      "Engineered Django REST services with cryptographic ballot signing and audit-ready event logs",
-      "Integrated Aadhaar-based biometric SDK and fallback OTP verification flow",
-    ],
-    highlights: [
-      "Digitised end-to-end voting flow reducing manual counting effort by 80%",
-      "Designed role-based access control for commissioners, poll officers, and observers",
-      "Implemented tamper detection that locked stations on suspicious state changes",
-    ],
-    metrics: [
-      {
-        label: "Ballots processed",
-        value: "2.1k",
-        description: "Secure votes cast across 12 polling stations",
-      },
-      {
-        label: "Verification",
-        value: "< 5s",
-        description: "Average biometric + OTP verification time",
-      },
-    ],
-    links: [
-      {
-        title: "Source code (private-request access)",
-        url: "https://github.com/Shivanshu-Verma/IITJ-Voting",
-        type: "github",
-      },
-    ],
-    context:
-      "Manual paper-based elections were error-prone, slow, and vulnerable to manipulation.",
-    approach:
-      "Built a secure digital voting system with layered authentication, offline resilience, and transparent audit trails.",
-    impact:
-      "Used successfully in the 2023 student body elections with no disputed ballots and rapid result publication.",
   },
   {
     id: "virus-detection-system",
-    title: "Virus Detection System",
+    title: "Virus detection engine",
+    kind: "Coursework",
+    repo: "public",
+    year: "2024",
+    note: "Windows",
     description:
-      "Implemented a multi-threaded virus scanning system using SHA256 hashing techniques, comparing over 100,000 virus signatures per second. Integrated Microsoft Detours Library for real-time API hooking and process monitoring.",
-    icon: "/images/virus.png",
-    repoType: RepoType.Public,
-    projectType: ProjectType.CourseWork,
-    githubUrl:
-      "https://github.com/Shivanshu-Verma/Infectious-Virus-Detection-System",
-    //url: "",
-    tags: ["C/C++", "Microsoft Detours", "Network", "SHA256"],
+      "A parallel MD5/SHA-256 signature scanner plus Win32 API hooking with Microsoft Detours to watch processes live.",
     summary:
-      "Prototyped a Windows-native malware detection engine featuring signature scanning, heuristic analysis, and quarantining for suspicious processes.",
-    duration: "Jan 2023 – Apr 2023",
-    location: "IIT Jodhpur, India",
-    roles: ["Systems Programmer"],
-    responsibilities: [
-      "Developed multi-threaded scanning core leveraging memory-mapped files for signature throughput",
-      "Hooked critical Win32 APIs using Microsoft Detours to observe file and registry operations in real time",
-      "Authored heuristic scoring and quarantine workflow with CLI reporting dashboard",
-    ],
-    highlights: [
-      "Reached 120k signature comparisons per second on benchmark dataset",
-      "Implemented sandbox simulator that replayed malware behaviour for detection tuning",
-      "Built exportable incident reports for security teams",
-    ],
+      "A Windows malware detector that combines a parallel MD5/SHA-256 signature scanner with live Win32 API hooking via Microsoft Detours.",
+    duration: "Sep — Nov 2024",
+    location: "IIT Jodhpur",
+    roles: ["Systems programmer"],
+    tags: ["C/C++", "Microsoft Detours", "MD5/SHA-256", "Win32"],
+    lead: { value: "100k+", label: "signatures checked per second" },
     metrics: [
       {
-        label: "Detection rate",
-        value: "96%",
-        description: "On curated virus corpus during evaluation",
+        value: "100k+",
+        label: "Signatures/s",
+        description: "Parallel MD5/SHA-256 signature matching",
       },
       {
-        label: "False positives",
-        value: "< 1%",
-        description: "After heuristic tuning and whitelist support",
+        value: "↓25%",
+        label: "Scan time",
+        description: "Average scan time vs the previous version",
       },
     ],
     links: [
@@ -227,28 +100,122 @@ const projects: IProjectItem[] = [
       },
     ],
     context:
-      "Needed a performant detection prototype to explore real-time malware interception without access to enterprise antiviruses.",
+      "A fast detection prototype to explore real-time malware interception without access to enterprise antivirus tooling.",
     approach:
-      "Combined hash-based scanning with API hooking, enabling rapid signature checks alongside behavioural heuristics.",
+      "Hash-based scanning combined with API hooking, so signature checks run alongside behavioural heuristics.",
     impact:
-      "Demonstrated reliable detection in academic evaluations and provided a foundation for further research.",
+      "A working detector that combines signature scanning with live API hooking and behavioural alerts.",
+    responsibilities: [
+      "Developed a multi-threaded scanning core using memory-mapped files for signature throughput.",
+      "Hooked critical Win32 APIs with Microsoft Detours to observe file and registry operations in real time.",
+    ],
+    highlights: [
+      "Checks 100,000+ signatures per second, cutting average scan time 25%.",
+      "Hooks syscalls, file I/O and registry APIs via Microsoft Detours to flag malicious runtime behaviour.",
+      "Behavioural and network analysis that raises real-time email alerts with the affected directories.",
+    ],
+  },
+  {
+    id: "prometeo",
+    title: "Prometeo, IIT Jodhpur's tech fest",
+    kind: "Team project",
+    repo: "public",
+    year: "2024",
+    note: "Live site",
+    description:
+      "IIT Jodhpur's tech fest platform: a 3D landing experience on a cached Django API with JWT auth and payments, deployed in Docker on AWS.",
+    summary:
+      "IIT Jodhpur's annual tech fest portal, serving 5,000 users through registration, sign-in and payments.",
+    duration: "Nov 2024 — Jan 2025",
+    location: "IIT Jodhpur",
+    roles: ["Head of Web Development"],
+    tags: ["Django", "Redis", "Docker", "AWS", "Nginx", "Three.js"],
+    lead: {
+      value: "5,000",
+      label: "users through registration, sign-in and payments",
+    },
+    metrics: [
+      {
+        value: "↓60%",
+        label: "Server load",
+        description: "Redis caching in front of the Django API",
+      },
+      {
+        value: "↓80%",
+        label: "3D load time",
+        description: "70% polygon reduction plus texture compression",
+      },
+      {
+        value: "5,000",
+        label: "Users",
+        description: "Registration, sign-in and payments",
+      },
+    ],
+    links: [
+      { title: "Live site", url: "https://prometeo.in/", type: "live" },
+      {
+        title: "Server repository",
+        url: "https://github.com/Shivanshu-Verma/server-prometeo-25",
+        type: "github",
+      },
+    ],
+    context:
+      "The organising team needed a visually striking site that could take ticket-sale surges without compromising security.",
+    approach:
+      "Optimised the Three.js scenes, cached the Django API with Redis, and deployed the Dockerized stack on AWS behind hardened Nginx.",
+    impact:
+      "Served 5,000 users through registration and payments, with server load cut 60% by caching and 3D load time cut 80%.",
+    responsibilities: [
+      "Led web development for the platform as Head of Web Development.",
+      "Built JWT authentication and integrated online payments.",
+      "Cut 3D load time 80% with a 70% polygon reduction and texture compression.",
+    ],
+    highlights: [
+      "Redis caching cut server load 60%.",
+      "Deployed on AWS in Docker behind firewalls, hardened Nginx and rate limiting, with active logging and real-time monitoring.",
+    ],
+  },
+  {
+    id: "iitj-voting-app",
+    title: "IIT Jodhpur election system",
+    kind: "Team project",
+    repo: "private",
+    year: "2023",
+    note: "Private repo",
+    description:
+      "A secure, confidential voting portal with asymmetrically encrypted ballots and biometric voter verification.",
+    summary:
+      "A secure, confidential voting portal for a student body election at IIT Jodhpur, used by about 3,000 people.",
+    duration: "Mar — Apr 2023",
+    location: "IIT Jodhpur",
+    roles: ["Developer"],
+    tags: ["Django", "React", "Docker", "Cryptography"],
+    lead: { value: "~3,000", label: "people voted through it" },
+    metrics: [
+      {
+        value: "~3,000",
+        label: "Voters",
+        description: "Student body election at IIT Jodhpur",
+      },
+    ],
+    links: [],
+    context:
+      "The student body election needed a secure, confidential way for people to vote.",
+    approach:
+      "Django and React, with asymmetric encryption for stored votes, biometric voter verification and a containerised deployment.",
+    impact:
+      "Used by about 3,000 people in a student body election at IIT Jodhpur.",
+    responsibilities: [
+      "Designed and built the portal with a team in Django and React.",
+      "Encrypted stored votes with asymmetric cryptography and verified voters biometrically.",
+      "Containerised the app for consistent, fast deployment.",
+    ],
+    highlights: [],
   },
 ];
 
 export default projects;
 
-export function getProjectName(id: string) {
-  const item = projects.find((e) => e.id === id);
-
-  if (!item) return null;
-
-  return item.title;
-}
-
-export function getProjectDetails(id: string): IProjectItem | null {
-  const item = projects.find((e) => e.id === id);
-
-  if (!item) return null;
-
-  return item;
+export function getProject(id: string): IProjectItem | undefined {
+  return projects.find((project) => project.id === id);
 }
